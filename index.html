@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d25">
+  <title>A little birthday wish for Mythili.T</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      background: #090d25;
+      color: #fff9f3;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 110%, #49316f 0, transparent 48%),
+        radial-gradient(ellipse at 15% 20%, #172654 0, transparent 42%),
+        linear-gradient(160deg, #090d25 5%, #101431 58%, #1a1539 100%);
+    }
+
+    .sky {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      display: grid;
+      width: 24px;
+      min-height: 24px;
+      padding: 0;
+      left: var(--x);
+      top: var(--y);
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: none;
+      opacity: var(--brightness);
+      color: #fff;
+      cursor: pointer;
+      pointer-events: auto;
+      animation: twinkle var(--duration) ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+
+    .star::before {
+      content: "✦";
+      font-size: var(--size);
+      text-shadow: 0 0 10px rgb(191 204 255 / 75%);
+    }
+
+    .star:hover {
+      transform: scale(1.45);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .star:focus-visible {
+      outline: 2px solid #fff0c7;
+      outline-offset: 2px;
+    }
+
+    .star.found {
+      color: #ffe7ad;
+      opacity: 1;
+      text-shadow: 0 0 18px #ffe7ad;
+    }
+
+    main {
+      z-index: 1;
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: 16%;
+      left: 8%;
+      width: 110px;
+      height: 3px;
+      opacity: 0;
+      transform: rotate(28deg);
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      animation: shoot 12s ease-in-out 3s infinite;
+    }
+
+    main {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 48px 20px;
+    }
+
+    .wish-card {
+      width: min(100%, 620px);
+      padding: clamp(32px, 7vw, 64px);
+      border: 1px solid rgb(255 255 255 / 17%);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgb(29 35 75 / 78%), rgb(20 20 52 / 75%));
+      box-shadow: 0 24px 90px rgb(0 0 0 / 35%), inset 0 1px rgb(255 255 255 / 12%);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .wish-card[hidden],
+    .letter-scene[hidden] {
+      display: none;
+    }
+
+    .moon {
+      display: grid;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0c7;
+      box-shadow: 0 0 25px 6px rgb(255 226 166 / 32%), 0 0 80px rgb(255 213 143 / 20%);
+      color: #4a3b69;
+      font-size: 40px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #c9c4ff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 9vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: #f5d9a8;
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 390px;
+      margin: 24px auto 30px;
+      color: #d3d4e8;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    button {
+      min-height: 52px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(100deg, #f7d99e, #f3bbca);
+      box-shadow: 0 8px 26px rgb(242 194 184 / 22%);
+      color: #251b3b;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgb(242 194 184 / 34%);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+
+    .game-instructions {
+      margin: 22px 0 8px;
+      color: #d3d4e8;
+      line-height: 1.6;
+    }
+
+    .game-status {
+      min-height: 1.5em;
+      margin: 8px 0 18px;
+      color: #f5d9a8;
+      font-size: 0.94rem;
+    }
+
+    .letter-button[hidden] {
+      display: none;
+    }
+
+    .letter-scene {
+      position: relative;
+      width: min(100%, 760px);
+      min-height: 700px;
+      padding: clamp(28px, 6vw, 54px) 24px;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 17%);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgb(91 78 145 / 34%), transparent 58%),
+        linear-gradient(145deg, rgb(29 35 75 / 88%), rgb(20 20 52 / 88%));
+      box-shadow: 0 24px 90px rgb(0 0 0 / 35%), inset 0 1px rgb(255 255 255 / 12%);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .letter-heading {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #fff9f3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 400;
+    }
+
+    .letter-subtitle {
+      position: relative;
+      z-index: 1;
+      margin: 10px 0 0;
+      color: #d3d4e8;
+      line-height: 1.6;
+    }
+
+    .bird-delivery {
+      position: absolute;
+      z-index: 2;
+      top: 20%;
+      left: -150px;
+      width: 130px;
+      height: 110px;
+      animation: bird-arrive 2.4s cubic-bezier(0.2, 0.8, 0.25, 1) 0.2s forwards;
+    }
+
+    .bird-art {
+      width: 130px;
+      height: 110px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 12px rgb(0 0 0 / 24%));
+      animation: bird-hover 1.5s ease-in-out 2.6s infinite alternate;
+    }
+
+    .bird-wing {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: wing-flutter 180ms ease-in-out infinite alternate;
+    }
+
+    .heart-note {
+      position: relative;
+      width: min(100%, 470px);
+      margin: 104px auto 0;
+      aspect-ratio: 500 / 460;
+      opacity: 0;
+      transform: translateY(28px) scale(0.88);
+      animation: heart-arrive 850ms cubic-bezier(0.2, 0.75, 0.25, 1) 1.8s forwards;
+      filter: drop-shadow(0 22px 34px rgb(8 7 28 / 48%));
+    }
+
+    .heart-shape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .heart-copy {
+      position: absolute;
+      top: 31%;
+      right: 16%;
+      bottom: 10%;
+      left: 16%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #532946;
+    }
+
+    .heart-copy h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      line-height: 1.1;
+    }
+
+    .heart-copy p {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(0.83rem, 2.7vw, 1.05rem);
+      line-height: 1.5;
+    }
+
+    .letter-signature {
+      margin: 16px 0 0;
+      color: #8b759e;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    .letter-scene:focus {
+      outline: none;
+    }
+
+    .signature {
+      margin: 22px 0 0;
+      color: #aeb2d5;
+      font-size: 0.88rem;
+    }
+
+    .sparkle {
+      position: fixed;
+      z-index: 2;
+      pointer-events: none;
+      animation: sparkle-up 1.3s ease-out forwards;
+    }
+
+    @keyframes twinkle {
+      from { transform: scale(0.7); opacity: calc(var(--brightness) * 0.55); }
+      to { transform: scale(1.2); opacity: var(--brightness); }
+    }
+
+    @keyframes shoot {
+      0%, 74%, 100% { opacity: 0; transform: translate(0, 0) rotate(28deg); }
+      77% { opacity: 0.9; }
+      84% { opacity: 0; transform: translate(55vw, 35vh) rotate(28deg); }
+    }
+
+    @keyframes sparkle-up {
+      from { opacity: 1; transform: translateY(0) scale(0.7) rotate(0); }
+      to { opacity: 0; transform: translateY(-75px) scale(1.5) rotate(35deg); }
+    }
+
+    @keyframes bird-arrive {
+      0% { left: -150px; transform: translateY(0) rotate(-8deg); }
+      68% { left: calc(50% - 65px); transform: translateY(-10px) rotate(4deg); }
+      82% { left: calc(50% - 65px); transform: translateY(3px) rotate(-3deg); }
+      100% { left: calc(50% - 65px); transform: translateY(0) rotate(0); }
+    }
+
+    @keyframes bird-hover {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+
+    @keyframes wing-flutter {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(18deg); }
+    }
+
+    @keyframes heart-arrive {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .letter-scene {
+        min-height: 660px;
+        padding: 32px 16px;
+      }
+
+      .heart-note {
+        width: min(calc(100% + 20px), 400px);
+      }
+
+      .heart-copy {
+        top: 27%;
+        right: 14%;
+        bottom: 25%;
+        left: 14%;
+      }
+
+      .heart-copy h2 {
+        margin-bottom: 8px;
+        font-size: clamp(1.05rem, 4vw, 1.4rem);
+      }
+
+      .heart-copy p {
+        font-size: clamp(0.75rem, 3vw, 0.95rem);
+        line-height: 1.35;
+      }
+
+      .heart-copy .letter-signature {
+        margin-top: 5px;
+        font-size: clamp(0.75rem, 3vw, 0.85rem);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .heart-copy {
+        top: 24%;
+        right: 16%;
+        bottom: 20%;
+        left: 16%;
+      }
+
+      .heart-copy h2 {
+        font-size: 0.95rem;
+      }
+
+      .heart-copy p {
+        font-size: 0.7rem;
+        line-height: 1.25;
+      }
+
+      .heart-copy .letter-signature {
+        margin-top: 4px;
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" role="group" aria-label="Search the stars to find the hidden letter">
+    <div class="shooting-star"></div>
+  </div>
+
+  <main>
+    <section class="wish-card" id="wish-card" aria-labelledby="birthday-title">
+      <div class="moon" aria-hidden="true">☾</div>
+      <p class="eyebrow">A little wish beneath the stars</p>
+      <h1 id="birthday-title">Find the letter,<span>mythili.T</span></h1>
+      <p class="intro">Tonight, the stars are shining a little brighter just for you. But one of them is hiding a letter...</p>
+      <p class="game-instructions">Find it among the stars. Each guess tells you if you’re getting warmer or colder.</p>
+      <p class="game-status" id="game-status" role="status" aria-live="polite">Choose a star to begin your search.</p>
+      <button class="letter-button" id="letter-button" type="button" aria-expanded="false" aria-controls="birthday-note" hidden>
+        Open the letter you found
+      </button>
+      <p class="signature">Made with love, just for you</p>
+    </section>
+
+    <section class="letter-scene" id="birthday-note" aria-labelledby="letter-title" tabindex="-1" hidden>
+      <div class="bird-delivery">
+        <svg class="bird-art" viewBox="0 0 190 150" role="img" aria-label="A hummingbird carrying a little heart">
+          <path class="bird-wing" d="M79 65C48 43 48 19 62 8c24 13 40 30 45 53" fill="#b9a2ff" stroke="#e2d9ff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M64 82 35 111l37-14M87 90l-8 26 23-19" fill="#4fc6aa" stroke="#baf4db" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="93" cy="78" rx="35" ry="20" fill="#32b99d" transform="rotate(-8 93 78)"/>
+          <circle cx="123" cy="66" r="18" fill="#58d5b2"/>
+          <path d="m138 64 43-12-36 20Z" fill="#f3d48d"/>
+          <path d="M111 73q12 11 22 1" fill="none" stroke="#ddfff2" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="129" cy="61" r="2.8" fill="#17203c"/>
+          <path d="M98 97v15" stroke="#f4d9c4" stroke-width="2"/>
+          <path d="M98 113c-6-7-17 1 0 14 17-13 6-21 0-14Z" fill="#ffb5c5" stroke="#fff0f2" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2 class="letter-heading" id="letter-title" tabindex="-1">A little heart, just for you</h2>
+      <p class="letter-subtitle">A hummingbird brought this all the way through the stars.</p>
+      <article class="heart-note" aria-label="Birthday message for Mythili">
+        <svg class="heart-shape" viewBox="0 0 500 460" aria-hidden="true">
+          <defs>
+            <linearGradient id="heart-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe2e7"/>
+              <stop offset="1" stop-color="#f6b6ce"/>
+            </linearGradient>
+          </defs>
+          <path d="M250 438C220 412 25 284 25 153 25 77 78 30 145 30c47 0 83 27 105 64 22-37 58-64 105-64 67 0 120 47 120 123 0 131-195 259-225 285Z" fill="url(#heart-gradient)" stroke="#fff0f2" stroke-width="5"/>
+        </svg>
+        <div class="heart-copy">
+          <h2>Happy Birthday, Mythili.T!</h2>
+          <p>May this be the wonderful year of your life! Always remember that you are loved and capable of achieving great things!</p>
+          <p class="letter-signature">Love you, my friend ✨</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const sky = document.querySelector("#sky");
+    const wishCard = document.querySelector("#wish-card");
+    const gameStatus = document.querySelector("#game-status");
+    const letterButton = document.querySelector("#letter-button");
+    const birthdayNote = document.querySelector("#birthday-note");
+    const stars = [];
+    let targetStar;
+    let previousDistance;
+    let attempts = 0;
+    let letterFound = false;
+
+    for (let i = 0; i < 90; i += 1) {
+      const star = document.createElement("button");
+      star.className = "star";
+      star.type = "button";
+      star.tabIndex = i === 0 ? 0 : -1;
+      star.setAttribute("aria-label", `Star ${i + 1}`);
+      star.style.setProperty("--x", `${Math.random() * 90 + 5}%`);
+      star.style.setProperty("--y", `${Math.random() * 90 + 5}%`);
+      star.style.setProperty("--size", `${Math.random() * 3 + 3}px`);
+      star.style.setProperty("--brightness", `${Math.random() * 0.65 + 0.2}`);
+      star.style.setProperty("--duration", `${Math.random() * 3 + 2}s`);
+      star.style.setProperty("--delay", `${Math.random() * -5}s`);
+      star.addEventListener("click", () => {
+        if (letterFound) return;
+
+        attempts += 1;
+        const distance = Math.hypot(
+          (star.offsetLeft - targetStar.offsetLeft) / window.innerWidth,
+          (star.offsetTop - targetStar.offsetTop) / window.innerHeight
+        );
+
+        if (star === targetStar) {
+          letterFound = true;
+          star.classList.add("found");
+          stars.forEach((starButton) => {
+            starButton.disabled = true;
+            starButton.style.pointerEvents = "none";
+          });
+          gameStatus.textContent = `You found it in ${attempts} ${attempts === 1 ? "guess" : "guesses"}! Your letter is ready.`;
+          letterButton.hidden = false;
+          letterButton.focus();
+        } else if (previousDistance === undefined) {
+          gameStatus.textContent = `Guess ${attempts}: not this star. Try another one!`;
+        } else {
+          const warmer = distance < previousDistance;
+          gameStatus.textContent = `Guess ${attempts}: ${warmer ? "Warmer!" : "Colder!"} ${warmer ? "Keep going." : "Try a different part of the sky."}`;
+        }
+
+        previousDistance = distance;
+      });
+      star.addEventListener("keydown", (event) => {
+        const direction = {
+          ArrowRight: 1,
+          ArrowDown: 1,
+          ArrowLeft: -1,
+          ArrowUp: -1
+        }[event.key];
+
+        if (direction === undefined) return;
+        event.preventDefault();
+        const nextIndex = (i + direction + stars.length) % stars.length;
+        stars[nextIndex].tabIndex = 0;
+        star.tabIndex = -1;
+        stars[nextIndex].focus();
+      });
+      stars.push(star);
+      sky.append(star);
+    }
+
+    targetStar = stars[Math.floor(Math.random() * stars.length)];
+
+    letterButton.addEventListener("click", () => {
+      wishCard.hidden = true;
+      birthdayNote.hidden = false;
+      letterButton.setAttribute("aria-expanded", "true");
+      letterButton.textContent = "Your wish is written in the stars";
+      letterButton.disabled = true;
+      document.querySelector("#letter-title").focus();
+
+      for (let i = 0; i < 18; i += 1) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.textContent = i % 2 === 0 ? "✦" : "✧";
+        sparkle.style.left = `${15 + Math.random() * 70}%`;
+        sparkle.style.top = `${38 + Math.random() * 35}%`;
+        sparkle.style.color = i % 2 === 0 ? "#ffe7ad" : "#e4d7ff";
+        sparkle.style.fontSize = `${12 + Math.random() * 14}px`;
+        document.body.append(sparkle);
+        sparkle.addEventListener("animationend", () => sparkle.remove(), { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
