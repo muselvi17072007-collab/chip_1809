@@ -115,8 +115,60 @@
     }
 
     .wish-card[hidden],
+    .password-card[hidden],
     .letter-scene[hidden] {
       display: none;
+    }
+
+    .password-card {
+      width: min(100%, 520px);
+      padding: clamp(32px, 7vw, 52px);
+      border: 1px solid rgb(255 255 255 / 17%);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgb(29 35 75 / 78%), rgb(20 20 52 / 75%));
+      box-shadow: 0 24px 90px rgb(0 0 0 / 35%), inset 0 1px rgb(255 255 255 / 12%);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .password-card h1 {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+    }
+
+    .password-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .password-form input {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 999px;
+      background: rgb(8 12 38 / 55%);
+      color: #fff;
+      font: inherit;
+      text-align: center;
+      outline: none;
+      padding: 0 18px;
+    }
+
+    .password-form input:focus {
+      border-color: #f5d9a8;
+      box-shadow: 0 0 0 3px rgb(245 217 168 / 14%);
+    }
+
+    .password-hint {
+      margin: 16px 0 0;
+      color: #c9c4ff;
+      font-size: 0.9rem;
+    }
+
+    .password-error {
+      min-height: 1.4em;
+      margin: 10px 0 0;
+      color: #ffb5c5;
     }
 
     .moon {
@@ -443,10 +495,22 @@
   </div>
 
   <main>
-    <section class="wish-card" id="wish-card" aria-labelledby="birthday-title">
+    <section class="password-card" id="password-card" aria-labelledby="password-title">
+      <div class="moon" aria-hidden="true">🔒</div>
+      <p class="eyebrow">A private little wish</p>
+      <h1 id="password-title">Enter the password</h1>
+      <form class="password-form" id="password-form">
+        <label for="password-input" class="password-hint" id="password-hint">Hint: a name, “I love you,” and an equals sign</label>
+        <input id="password-input" type="password" autocomplete="off" aria-describedby="password-hint password-error" required>
+        <button type="submit">Unlock the card</button>
+      </form>
+      <p class="password-error" id="password-error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="wish-card" id="wish-card" aria-labelledby="birthday-title" hidden>
       <div class="moon" aria-hidden="true">☾</div>
       <p class="eyebrow">A little wish beneath the stars</p>
-      <h1 id="birthday-title">Find the letter,<span>mythili.T</span></h1>
+      <h1 id="birthday-title" tabindex="-1">Find the letter,<span>mythili.T</span></h1>
       <p class="intro">Tonight, the stars are shining a little brighter just for you. But one of them is hiding a letter...</p>
       <p class="game-instructions">Find it among the stars. Each guess tells you if you’re getting warmer or colder.</p>
       <p class="game-status" id="game-status" role="status" aria-live="polite">Choose a star to begin your search.</p>
@@ -493,6 +557,10 @@
 
   <script>
     const sky = document.querySelector("#sky");
+    const passwordCard = document.querySelector("#password-card");
+    const passwordForm = document.querySelector("#password-form");
+    const passwordInput = document.querySelector("#password-input");
+    const passwordError = document.querySelector("#password-error");
     const wishCard = document.querySelector("#wish-card");
     const gameStatus = document.querySelector("#game-status");
     const letterButton = document.querySelector("#letter-button");
@@ -502,6 +570,21 @@
     let previousDistance;
     let attempts = 0;
     let letterFound = false;
+    passwordInput.focus();
+
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (passwordInput.value === "kratae_daisuki=u") {
+        passwordCard.hidden = true;
+        wishCard.hidden = false;
+        passwordError.textContent = "";
+        document.querySelector("#birthday-title").focus();
+      } else {
+        passwordError.textContent = "That password is not quite right. Try the hint!";
+        passwordInput.select();
+      }
+    });
 
     for (let i = 0; i < 90; i += 1) {
       const star = document.createElement("button");
